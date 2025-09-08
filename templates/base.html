@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"> <!--</>-->
+    <head> 
+        <meta charset="utf-8"
+        <meta name ="viewport" content="width=device-width,initial-scale=1">
+        <title>{{title|default("FACU LO MAS")}} </title>
+        <link rel="stylesheet" href="{{ url_for('Static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <header class="site-header">
+            <nav>
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('about')}}">Sobre Mi</a>
+                <a href="{{ url_for('projects')}}">Proyectos</a>
+                <a href="{{ url_for('contact')}}">Contacto</a>
+            </nav>
+        </header>
+        <main>
+            {% with messages = get_flashed_messages()%}
+            {% if messages %}
+            <ul class="flashes">
+                {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% endwith %}
+            {% blockcontent %}{% endblock %}
+        </main>
+        <footer>
+            <p>© {{ (2025) }} - Facundo</p>
+        </footer>
+    </body>
+</html>
+
+
+                
