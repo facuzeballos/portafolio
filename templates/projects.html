@@ -1,0 +1,14 @@
+{% extends 'base.html'%}
+{% blockcontent %}
+<h1>Proyectos</h1>
+<div class="project-grids">
+    {% for p in projects %}
+    <div class="project-item">
+        <h3> {{ p.title }} </h3>
+        <p>{{ p.description }}</p>
+        {% if p.image %}
+        <img src="{{ url_for('static', filename=p.image}}" alt="{{ p.title }}">
+        {% endif %}
+        <p><a href="{{ p.url }}">Detalles</a></p>
+    </div>
+    {% endblock %}

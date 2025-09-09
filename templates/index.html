@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <h1>!Hola! Soy Facundo</h1>
+    <p> Bienvenido a mi portfolio. </p>
+</Section>
+<Section>
+    <h2>Proyectos destacados</h2>
+    <div class="projects">
+        {% for p in projects %}
+        <article class="project-card">
+        <h3> {{ p.title }} </h3>
+        <p> {{ p.description }}</p>
+        {%if p.image %}
+        <img src="{{ url_for('static', filename=p.image)}}" alt="{{ p.title }}"">
+        {% endif %}
+        <p> <a href="{{ p.url }}" >Ver proyecto</a></p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
